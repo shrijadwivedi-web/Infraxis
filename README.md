@@ -2,7 +2,7 @@
 
 > Infrastructure Orchestration & Deployment Intelligence
 
-Infraxis is a portfolio-focused infrastructure management platform built as a customized fork of [Coolify](https://github.com/coollabsio/coolify). It retains Coolify's self-hosted deployment capabilities while adding explainable, deterministic deployment intelligence.
+Infraxis is a portfolio-focused infrastructure management platform. It retains Coolify's self-hosted deployment capabilities while adding explainable, deterministic deployment intelligence.
 
 ## Problem and approach
 
@@ -13,9 +13,6 @@ Deployments often fail with fragmented logs and unknown infrastructure state. In
 - **Deployment Failure Intelligence** classifies failed deployments from existing redacted evidence into build, dependency, registry, configuration, connectivity, health-check, timeout, or unknown categories. It returns confidence, evidence, and remediation guidance.
 - **Pre-Deployment Risk Assessment** provides advisory findings before deployment for host port mappings, fixed names/static IPs, health-check configuration, and reliable cached telemetry. Missing telemetry remains unknown rather than healthy.
 
-## Inherited platform capabilities
-
-Coolify provides the underlying self-hosted control plane: server management over SSH, application/service/database deployment, projects and teams, Docker destinations, proxies, environment variables, backups, notifications, and API access. These are inherited capabilities, not claims of original Infraxis work.
 
 ## Architecture
 
