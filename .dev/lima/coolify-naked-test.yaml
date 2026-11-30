@@ -1,0 +1,33 @@
+vmType: "vz"
+arch: "default"
+cpus: 2
+memory: "2GiB"
+disk: "20GiB"
+containerd:
+  system: false
+  user: false
+ssh:
+  localPort: 60003
+images:
+  - location: "https://cloud-images.ubuntu.com/releases/24.04/release/ubuntu-24.04-server-cloudimg-amd64.img"
+    arch: "x86_64"
+  - location: "https://cloud-images.ubuntu.com/releases/24.04/release/ubuntu-24.04-server-cloudimg-arm64.img"
+    arch: "aarch64"
+mounts: []
+provision:
+  - mode: system
+    script: |
+      #!/usr/bin/env bash
+      set -euxo pipefail
+      export DEBIAN_FRONTEND=noninteractive
+      sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin prohibit-password/' /etc/ssh/sshd_config
+      sed -i 's/^#\?PubkeyAuthentication.*/PubkeyAuthentication yes/' /etc/ssh/sshd_config
+      systemctl restart ssh || systemctl restart sshd
+      apt-get update
+      apt-get install -y --no-install-recommends ca-certificates curl openssh-server sudo
+  - mode: user
+    script: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+      sudo install -d -m 700 /root/.ssh
+      sudo install -m 600 "$HOME/.ssh/authorized_keys" /root/.ssh/authorized_keys
