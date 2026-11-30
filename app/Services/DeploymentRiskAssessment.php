@@ -33,7 +33,7 @@ final class DeploymentRiskAssessment
         }
 
         if (! $server->isSwarm() && $application->isHealthcheckDisabled() && $application->custom_healthcheck_found === false) {
-            $findings[] = $this->finding('Medium', 'No health check confirms the replacement', 'The application health check is disabled and the image has no detected Dockerfile health check.', 'Configure an HTTP or command health check so Coolify can verify the replacement before retiring the running container.');
+            $findings[] = $this->finding('Medium', 'No health check confirms the replacement', 'The application health check is disabled and the image has no detected Dockerfile health check.', 'Configure an HTTP or command health check so Infraxis can verify the replacement before retiring the running container.');
         }
 
         $findings = [...$findings, ...$this->telemetryFindings($server, $telemetry)];

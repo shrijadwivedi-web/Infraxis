@@ -154,7 +154,12 @@ services:
     init: true
     volumes:
       # Generated locally by scripts/dev; never committed.
-      - ./.dev/testing-host-key.pub:/root/.ssh/authorized_keys:ro
+      - type: bind
+        source: ./.dev/testing-host-key.pub
+        target: /run/testing-host/authorized_keys
+        read_only: true
+        bind:
+          create_host_path: false
       - /var/run/docker.sock:/var/run/docker.sock
       - coolify_data:/data/coolify
       # Same path as on the Docker host, so bind mounts created through the host daemon resolve.

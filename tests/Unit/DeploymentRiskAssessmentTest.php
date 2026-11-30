@@ -91,7 +91,9 @@ it('reports high cached resource pressure and health-check coverage risk', funct
             'CPU utilization is high',
             'Memory utilization is high',
             'Disk utilization is high',
-        );
+        )
+        ->and(array_column($result['findings'], 'recommendation', 'title')['No health check confirms the replacement'])
+        ->toContain('so Infraxis can verify');
 });
 
 it('reports low risk when supported configuration and telemetry are healthy', function () {

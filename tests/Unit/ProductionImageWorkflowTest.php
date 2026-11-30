@@ -1,5 +1,7 @@
 <?php
 
+use Symfony\Component\Yaml\Yaml;
+
 it('reads the Coolify and helper versions of its channel from versions.json in install.sh', function (string $channel, string $version) {
     $root = dirname(__DIR__, 2);
     $upstream = json_decode(file_get_contents("{$root}/upstream.json"), true);
@@ -34,12 +36,24 @@ it('builds the development helper image from the coolify-helper repository', fun
     expect(file_get_contents(dirname(__DIR__, 2)."/{$file}"))->toContain('https://github.com/coollabsio/coolify-helper.git#main:src');
 })->with(['scripts/dev-helper', 'docker-compose.dev.yml', 'docker-compose.dev-multi.yml']);
 
-it('builds the testing host only for local development', function () {
-    $developmentCompose = file_get_contents(dirname(__DIR__, 2).'/docker-compose.dev.yml');
+it('mounts the testing host public key outside the OpenSSH configuration directory', function (string $file) {
+    $root = dirname(__DIR__, 2);
+    $service = Yaml::parseFile("{$root}/{$file}")['services']['testing-host'];
 
-    expect($developmentCompose)->toContain('image: coolify-testing-host:dev')
-        ->toContain('dockerfile: ./docker/testing-host/Dockerfile');
-});
+    $keyMounts = array_values(array_filter($service['volumes'], fn ($mount) => is_array($mount)
+        && ($mount['source'] ?? null) === './.dev/testing-host-key.pub'));
+
+    expect($service['image'])->toBe('coolify-testing-host:dev')
+        ->and($service['build']['dockerfile'])->toBe('./docker/testing-host/Dockerfile')
+        ->and($keyMounts)->toBe([[
+            'type' => 'bind',
+            'source' => './.dev/testing-host-key.pub',
+            'target' => '/run/testing-host/authorized_keys',
+            'read_only' => true,
+            'bind' => ['create_host_path' => false],
+        ]])
+        ->and(implode("\n", array_filter($service['volumes'], 'is_string')))->not->toContain('/root/.ssh/authorized_keys');
+})->with(['docker-compose.dev-multi.yml', 'docker-compose.dev.yml', 'docker-compose-maxio.dev.yml']);
 
 it('guides issue authors to the correct contribution branch', function () {
     $bugReport = file_get_contents(dirname(__DIR__, 2).'/.github/ISSUE_TEMPLATE/01_BUG_REPORT.yml');

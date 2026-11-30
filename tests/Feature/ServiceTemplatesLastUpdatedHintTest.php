@@ -44,6 +44,12 @@ it('returns local, CDN, and default logo fallbacks for every service', function 
         ->and($services['pydio-cells']['logo_default_url'])->toBe(asset('svgs/default.webp'));
 });
 
+it('uses Infraxis branding in the public repository catalogue description', function () {
+    $applications = collect((new Select)->loadServices()['gitBasedApplications'])->keyBy('id');
+
+    expect($applications['public']['description'])->toContain('Infraxis builds it from source');
+});
+
 it('uses resource tile icons for databases', function () {
     $databases = collect((new Select)->loadServices()['databases'])->keyBy('id');
 

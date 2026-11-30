@@ -30,7 +30,7 @@ flowchart LR
 
 ## Technology
 
-Laravel 12, PHP 8.5, Livewire 3, Blade, Alpine.js, Tailwind CSS v4, Vite, PostgreSQL, Redis, Docker Compose, Laravel Horizon, and Laravel Reverb.
+Laravel 12, PHP 8.4, Livewire 3, Blade, Alpine.js, Tailwind CSS v4, Vite, PostgreSQL, Redis, Docker Compose, Laravel Horizon, and Laravel Reverb.
 
 ## Local development
 
@@ -46,7 +46,18 @@ Requirements: Docker Compose and the repository's existing PHP/Node toolchain in
 
 ## Verification
 
-The four custom feature test files pass: **23 tests, 78 assertions**. The frontend production build and focused authentication tests have also passed in the Docker development environment.
+The four test files covering Infraxis's two custom features passed **23 tests with 78 assertions**. The broader verification run passed **71 tests with 172 assertions**. The frontend production build also passed in the Docker development environment.
+
+The local runtime demonstration took place before the final credential-fixture cleanup.
+
+| Demonstration step | Local observation |
+| --- | --- |
+| Initial Nginx deployment | Succeeded in 125 seconds. |
+| Controlled build failure | Failed in 13 seconds. Failure Intelligence classified it as a build failure. |
+| Pre-deployment risk assessment | Reported disabled health checks and unavailable telemetry. |
+| Recovery deployment | Succeeded in 26 seconds. The deployed page was accessible through the local proxy. |
+
+These timings describe a single local demonstration and do not represent performance benchmarks.
 
 ## Screenshots
 

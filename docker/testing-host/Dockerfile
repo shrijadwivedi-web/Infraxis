@@ -41,8 +41,9 @@ RUN chmod +x ~/.docker/cli-plugins/docker-compose /usr/bin/docker /root/.docker/
 
 # Setup sshd
 RUN ssh-keygen -A
-RUN mkdir -p /run/sshd
-RUN mkdir -p ~/.ssh
+RUN mkdir -p /run/sshd /run/testing-host
+COPY --chmod=0755 docker/testing-host/entrypoint.sh /usr/local/bin/testing-host-entrypoint
 
 EXPOSE 22
+ENTRYPOINT ["/usr/local/bin/testing-host-entrypoint"]
 CMD ["/usr/sbin/sshd", "-D", "-o", "ListenAddress=0.0.0.0", "-o", "Port=22"]
