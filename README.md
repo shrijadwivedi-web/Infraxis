@@ -79,6 +79,3 @@ Upstream Coolify automatic and manual update paths are disabled by default so an
 - Risk findings use existing configuration and cached telemetry; they do not perform expensive live probes.
 - Failure classification is deterministic and conservative; unknown remains a valid result.
 
-## Attribution and license
-
-Infraxis is derived from Coolify. Coolify's original licensing, copyright notices, and technical references are preserved. This repository is licensed under the [Apache License 2.0](LICENSE).
